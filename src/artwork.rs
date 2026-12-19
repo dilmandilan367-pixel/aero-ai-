@@ -1,4 +1,4 @@
-use eframe::egui::{self, Color32, Mesh, Painter, Pos2, Rect, Shape, Stroke, StrokeKind, Vec2};
+use eframe::egui::{Color32, Mesh, Painter, Pos2, Rect, Shape, Stroke, StrokeKind, Vec2};
 use std::f32::consts::TAU;
 
 fn color(r:u8,g:u8,b:u8)->Color32 { Color32::from_rgb(r,g,b) }
@@ -58,7 +58,7 @@ pub fn landscape(p:&Painter, rect:Rect, t:f32, animated:bool) {
             let a=point(i); let b=point(i+1);
             quad(&mut mesh,[a,b,Pos2::new(b.x,rect.bottom()),Pos2::new(a.x,rect.bottom())],
                 [tops[layer],tops[layer],bottoms[layer],bottoms[layer]]);
-            p.line_segment([a,b],Stroke::new(0.9,Color32::from_rgba_unmultiplied(155,192,247,45)));
+            p.line_segment([a,b],Stroke::new(0.9_f32,Color32::from_rgba_unmultiplied(155,192,247,45)));
             if i%11==0 && layer<3 {
                 p.add(Shape::convex_polygon(vec![a, a+Vec2::new(12.0,16.0), a+Vec2::new(23.0,43.0)],
                     Color32::from_rgba_unmultiplied(172,203,245,18),Stroke::NONE));

@@ -7,12 +7,12 @@ pub const ACCENT:Color32=Color32::from_rgb(142,199,255);
 pub const PANEL:Color32=Color32::from_rgb(24,42,73);
 pub const BORDER:Color32=Color32::from_rgb(64,87,124);
 pub fn panel() -> egui::Frame {
-    egui::Frame::none().fill(PANEL).stroke(Stroke::new(1.0,BORDER)).rounding(18).inner_margin(16)
+    egui::Frame::NONE.fill(PANEL).stroke(Stroke::new(1.0,BORDER)).corner_radius(18_u8).inner_margin(16)
 }
 pub fn button(ui:&mut Ui, text:&str, primary:bool) -> egui::Response {
     let fill=if primary { Color32::from_rgb(65,105,235) } else { Color32::from_rgb(37,58,94) };
     ui.add(egui::Button::new(RichText::new(text).color(TEXT).size(14.0))
-        .fill(fill).stroke(Stroke::new(1.0,if primary { ACCENT } else { BORDER })).rounding(12))
+        .fill(fill).stroke(Stroke::new(1.0,if primary { ACCENT } else { BORDER })).corner_radius(12_u8))
 }
 pub fn title(ui:&mut Ui,text:&str) {
     ui.label(RichText::new(text).size(26.0).strong().color(TEXT));

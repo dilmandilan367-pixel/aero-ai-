@@ -212,8 +212,8 @@ impl AeroApp {
     fn pill(&mut self,ui:&mut egui::Ui,ctx:&egui::Context,t:f32) {
         let rect=ui.max_rect();let p=ui.painter();
         let pill=rect.shrink(5.0);
-        p.rect_filled(pill,24.0,Color32::from_rgb(25,42,75));
-        p.rect_stroke(pill,24.0,Stroke::new(1.0,w::BORDER),StrokeKind::Inside);
+        p.rect_filled(pill,24_u8,Color32::from_rgb(25,42,75));
+        p.rect_stroke(pill,24_u8,Stroke::new(1.0,w::BORDER),StrokeKind::Inside);
         artwork::logo(p,Rect::from_min_size(pill.min+Vec2::new(5.0,5.0),Vec2::splat(32.0)));
         p.text(Pos2::new(pill.left()+45.0,pill.center().y),egui::Align2::LEFT_CENTER,"AERO",egui::FontId::proportional(13.0),w::TEXT);
         artwork::wave(p,Pos2::new(pill.right()-19.0,pill.center().y),t,self.pending.is_some()||self.listening||self.speaking);
@@ -226,7 +226,7 @@ impl AeroApp {
             if ui.button("Quit AERO").clicked(){self.persist();ctx.send_viewport_cmd(ViewportCommand::Close);}
         });
     }
-    fn header(&mut self,ui:&mut egui::Ui,ctx:&egui::Context) {
+    fn header(&mut self,ui:&mut egui::Ui,_ctx:&egui::Context) {
         ui.horizontal(|ui| {
             let (r,_) = ui.allocate_exact_size(Vec2::splat(32.0),Sense::hover());artwork::logo(ui.painter(),r);
             ui.label(egui::RichText::new("AERO AI").size(17.0).strong().color(w::TEXT));
@@ -402,7 +402,7 @@ impl eframe::App for AeroApp {
         let anim=ctx.animate_bool_with_time(egui::Id::new("expand"),self.open,if self.data.reduced_motion {0.01} else {0.28});
         if !self.open && self.window_open && anim<0.02 {self.resize(ctx,false);}
         let t=ctx.input(|i|i.time) as f32;
-        egui::CentralPanel::default().frame(egui::Frame::none()).show(ctx,|ui|{
+        egui::CentralPanel::default().frame(egui::Frame::NONE).show(ctx,|ui|{
             if !self.window_open {self.pill(ui,ctx,t);return;}
             let rect=ui.max_rect();
             artwork::landscape(ui.painter(),rect,t,!self.data.reduced_motion);
