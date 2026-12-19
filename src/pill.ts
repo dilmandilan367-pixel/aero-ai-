@@ -1,0 +1,1 @@
+import {expandFloating} from './floating';document.getElementById('open')?.addEventListener('click',expandFloating);
