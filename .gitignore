@@ -1,10 +1,5 @@
-node_modules/
-dist/
+/target/
+/dist/
 .env
-.env.*
-!.env.example
-src-tauri/target/
-.DS_Store
-
-.npm-cache/
-work/
+*.log
+*.exe

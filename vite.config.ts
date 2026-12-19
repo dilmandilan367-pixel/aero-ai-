@@ -1,2 +1,0 @@
-import {defineConfig} from 'vite';import react from '@vitejs/plugin-react';import {api} from './server/api.mjs';
-export default defineConfig({plugins:[react(),{name:'aero-api',configureServer(server){server.middlewares.use(api)}}],server:{host:'127.0.0.1',port:1420,strictPort:true},build:{rollupOptions:{input:{main:'index.html',pill:'pill.html'}}}});

@@ -1,3 +1,0 @@
-import http from 'node:http';import fs from 'node:fs';import path from 'node:path';import {api} from './api.mjs';
-const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png'};
-http.createServer((req,res)=>api(req,res,()=>{let p=path.resolve('dist','.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));const root=path.resolve('dist');if(!p.startsWith(root+path.sep)&&p!==root){res.writeHead(403);return res.end()}if(!fs.existsSync(p)||fs.statSync(p).isDirectory())p=path.join(root,'index.html');res.setHeader('Content-Type',types[path.extname(p)]||'application/octet-stream');fs.createReadStream(p).on('error',()=>{res.writeHead(404);res.end()}).pipe(res)})).listen(process.env.PORT||4173,'127.0.0.1');
