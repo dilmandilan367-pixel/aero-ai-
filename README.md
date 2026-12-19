@@ -1,5 +1,7 @@
 # AERO AI
 
+AERO AI 0.2 introduces an animated midnight landscape, a guided setup experience, an updated floating pill, and tabbed preferences. Motion respects the operating system’s reduced-motion setting.
+
 A floating, local-first AI workspace for TokenRouter. Built with React, TypeScript, Vite and Tauri.
 
 ## Getting started
