@@ -22,7 +22,7 @@ function App(){
   setChats(cs=>cs.some(c=>c.id===id)?cs.map(c=>c.id===id?{...c,messages:msgs}:c):[initial,...cs]);setActive(id);setInput('');setAttachment(null);setError('');setBusy(true);
   const controller=new AbortController();abort.current=controller;
   try{
-   const wire=msgs.map(m=>{const match=m.content.match(/\n\n!\[Attached image\]\((data:image\/[^)]+)\)$/);return {role:m.role,content:match?[{type:'text',text:m.content.slice(0,match.index)}, {type:'image_url',image_url:{url:match[1]}}]:m.content}});
+   const wire: {role:string;content:unknown}[]=msgs.map(m=>{const match=m.content.match(/\n\n!\[Attached image\]\((data:image\/[^)]+)\)$/);return {role:m.role,content:match?[{type:'text',text:m.content.slice(0,match.index)}, {type:'image_url',image_url:{url:match[1]}}]:m.content}});
    if(prompt)wire.unshift({role:'system',content:prompt});
    const r=await aeroFetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json',...(key?{'x-aero-key':key}:{})},body:JSON.stringify({model,messages:wire,temperature:temp}),signal:controller.signal});
    if(!r.ok){const j=await r.json();throw Error(j.error||'Request failed')}
